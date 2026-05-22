@@ -1,0 +1,47 @@
+# ── Python ──────────────────────────────────────
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+
+# ── Environment / Secrets ────────────────────────
+.env
+.env.local
+.env.production
+
+# ── Runtime directories ──────────────────────────
+backend/uploads/
+backend/outputs/
+backend/history/
+
+# ── Model files (large binaries) ─────────────────
+*.pt
+*.pkl
+*.pth
+*.onnx
+*.h5
+
+# ── Node / Next.js ───────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+
+# ── OS / Editor ──────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Logs ─────────────────────────────────────────
+*.log
+npm-debug.log*

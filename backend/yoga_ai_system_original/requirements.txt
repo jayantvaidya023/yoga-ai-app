@@ -1,0 +1,35 @@
+# Yoga AI Assistant — Python Dependencies
+# Install with: pip install -r requirements.txt
+#
+# Python 3.10 or 3.11 recommended (3.12 may have torch compatibility issues)
+
+# Core computer vision
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# YOLOv8 pose detection (includes torch auto-install)
+ultralytics>=8.0.0
+
+# Machine learning
+scikit-learn>=1.3.0
+
+# YAML config parsing
+pyyaml>=6.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Scientific computing
+scipy>=1.11.0
+
+# Filtering (used in old code, kept for compatibility)
+filterpy>=1.4.5
+
+# Pillow for image handling
+Pillow>=10.0.0
+
+# For session report PDF generation (optional but recommended)
+reportlab>=4.0.0
+
+# Optional: for faster inference on CPU
+# onnxruntime>=1.16.0

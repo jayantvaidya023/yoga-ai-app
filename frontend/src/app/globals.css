@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --jade:      #15b974;
+  --jade-dim:  #0a9660;
+  --jade-glow: rgba(21, 185, 116, 0.25);
+  --amber:     #f59e0b;
+  --bg:        #070d0a;
+  --surface:   #0f1a14;
+  --surface2:  #162211;
+  --border:    rgba(21, 185, 116, 0.18);
+  --text:      #d1fae5;
+  --text-dim:  #6ee7b7;
+  --text-muted:#4b5563;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Glassmorphism card */
+.glass {
+  background: rgba(15, 26, 20, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.glass-light {
+  background: rgba(21, 185, 116, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Jade glow */
+.glow-jade {
+  box-shadow: 0 0 24px var(--jade-glow), 0 0 64px rgba(21, 185, 116, 0.1);
+}
+
+/* Score ring */
+.score-ring {
+  filter: drop-shadow(0 0 12px var(--jade-glow));
+}
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(21,185,116,0.06) 25%,
+    rgba(21,185,116,0.12) 50%,
+    rgba(21,185,116,0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0 }
+  100% { background-position:  200% 0 }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #15b974 0%, #6ee7b7 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--surface); }
+::-webkit-scrollbar-thumb  { background: var(--jade-dim); border-radius: 3px; }
+
+/* Noise overlay */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Tab active */
+.tab-active {
+  background: rgba(21, 185, 116, 0.15);
+  color: var(--jade);
+  border-color: var(--jade);
+}
+
+/* Progress bar */
+.progress-fill {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}

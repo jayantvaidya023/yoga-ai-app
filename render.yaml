@@ -1,0 +1,38 @@
+services:
+  # ─── Backend: FastAPI ───────────────────────────────────────────────
+  - type: web
+    name: yoga-ai-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: CORS_ORIGINS
+        sync: false   # Set in Render dashboard after frontend deploys
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: OUTPUT_DIR
+        value: outputs
+      - key: HISTORY_DIR
+        value: history
+    disk:
+      name: yoga-ai-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
+
+  # ─── Frontend: Next.js ─────────────────────────────────────────────
+  - type: web
+    name: yoga-ai-frontend
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.0
+      - key: NEXT_PUBLIC_API_BASE
+        sync: false   # Set in Render dashboard: https://yoga-ai-backend.onrender.com
+      - key: NEXT_PUBLIC_WS_URL
+        sync: false   # Set in Render dashboard: wss://yoga-ai-backend.onrender.com/ws/live
