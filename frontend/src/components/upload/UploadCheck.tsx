@@ -92,13 +92,13 @@ export default function UploadCheck() {
 
       {/* Drop zone */}
       {!file ? (
-        <motion.div
-          {...getRootProps()}
-          className={`glass rounded-2xl p-12 text-center cursor-pointer transition-all border-2 border-dashed ${
-            isDragActive ? 'border-[var(--jade)] bg-[var(--jade-glow)]' : 'border-[var(--border)] hover:border-[var(--jade)] hover:bg-[var(--jade-glow)]/30'
-          }`}
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}>
+        <div {...getRootProps()} className="focus:outline-none">
+          <motion.div
+            className={`glass rounded-2xl p-12 text-center cursor-pointer transition-all border-2 border-dashed ${
+              isDragActive ? 'border-[var(--jade)] bg-[var(--jade-glow)]' : 'border-[var(--border)] hover:border-[var(--jade)] hover:bg-[var(--jade-glow)]/30'
+            }`}
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.99 }}>
           <input {...getInputProps()} />
           <Upload size={40} className={`mx-auto mb-4 ${isDragActive ? 'text-[var(--jade)]' : 'text-[var(--text-muted)]'}`} />
           <p className="font-semibold text-[var(--text)] mb-2">
@@ -109,7 +109,9 @@ export default function UploadCheck() {
             <span className="flex items-center gap-1"><Image size={12}/> JPG, PNG up to {MAX_IMAGE_MB}MB</span>
             <span className="flex items-center gap-1"><Video size={12}/> MP4, MOV up to {MAX_VIDEO_MB}MB</span>
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
+
       ) : (
         <motion.div className="glass rounded-2xl p-5 space-y-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           {/* File info */}
